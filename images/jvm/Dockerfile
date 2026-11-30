@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #
 # Linterpol JVM: a JRE plus JVM linters, kept out of the lean image so its users don't carry a JRE.
 # Same lanes and run contract as lean. See APPENDIX#jvm-variant.
