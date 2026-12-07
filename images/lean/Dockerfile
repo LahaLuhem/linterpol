@@ -48,7 +48,7 @@ RUN set -eux; \
 FROM debian:stable-slim@sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab AS swiftlint-dl
 # linter: tool: swiftlint | lints: Swift | repo: https://github.com/realm/SwiftLint
 # renovate: datasource=github-releases depName=realm/SwiftLint
-ARG SWIFTLINT_VERSION=0.65.0
+ARG SWIFTLINT_VERSION=0.65.1
 ARG TARGETARCH
 ADD https://github.com/realm/SwiftLint/releases/download/${SWIFTLINT_VERSION}/swiftlint_linux_${TARGETARCH}.zip /tmp/swiftlint.zip
 # unzip lives only in this throwaway stage; a Debian point-release version pin is brittle and
