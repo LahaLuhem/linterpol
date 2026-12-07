@@ -28,7 +28,7 @@ What each image ships, one row per tool. There are three images:
 | [biome](https://github.com/biomejs/biome) | 2.5.15 | 1 (static) | JSON / JSONC, JavaScript / TypeScript (incl. JSX), CSS, GraphQL | `ghcr.io/biomejs/biome:2.5.15` |
 | [buf](https://github.com/bufbuild/buf) | 1.72.0 | 1 (static) | Protocol Buffers | `bufbuild/buf:1.72.0` |
 | [container-structure-test](https://github.com/GoogleContainerTools/container-structure-test) | v1.22.1 | 2 | container image structure & metadata | n/a |
-| [swiftlint](https://github.com/realm/SwiftLint) | 0.65.0 | 2 | Swift | n/a |
+| [swiftlint](https://github.com/realm/SwiftLint) | 0.65.1 | 2 | Swift | n/a |
 | [rumdl](https://github.com/rvben/rumdl) | v0.2.55 | 2 | Markdown | n/a |
 | [ryl](https://github.com/owenlamont/ryl) | v0.21.0 | 2 | YAML | n/a |
 | [shellspec](https://github.com/shellspec/shellspec) | 0.28.1 | 2 | shell scripts (BDD tests) | n/a |
