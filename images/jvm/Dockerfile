@@ -6,7 +6,7 @@
 # --- Base (multi-arch Temurin JRE, digest-pinned) + ktlint download. ---
 # ktlint is a self-executing fat JAR (pure bytecode), so fetch it once on $BUILDPLATFORM and COPY the
 # one jar in. Its sh preamble defeats `unzip -t`, so integrity is run-it-and-assert.
-FROM --platform=$BUILDPLATFORM eclipse-temurin:25.0.3_9-jre@sha256:7c1c6297dc3a3ff947922f3ab14ecd326e29083b9edaa8dbff3b94fef1688311 AS ktlint-dl
+FROM --platform=$BUILDPLATFORM eclipse-temurin:25.0.5.1_2-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a AS ktlint-dl
 # linter: tool: ktlint | lints: Kotlin | repo: https://github.com/ktlint/ktlint
 # renovate: datasource=github-releases depName=ktlint/ktlint
 ARG KTLINT_VERSION=1.8.0
@@ -23,7 +23,7 @@ RUN set -eux; \
 
 # --- detekt download, checked through its wrapper. ---
 # Same fetch-once pattern as ktlint. A plain jar, so images/jvm/detekt.sh launches it.
-FROM --platform=$BUILDPLATFORM eclipse-temurin:25.0.3_9-jre@sha256:7c1c6297dc3a3ff947922f3ab14ecd326e29083b9edaa8dbff3b94fef1688311 AS detekt-dl
+FROM --platform=$BUILDPLATFORM eclipse-temurin:25.0.5.1_2-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a AS detekt-dl
 # linter: tool: detekt | lints: Kotlin (code smells) | repo: https://github.com/detekt/detekt
 # renovate: datasource=github-releases depName=detekt/detekt
 ARG DETEKT_VERSION=v1.23.8
@@ -40,7 +40,7 @@ RUN set -eux; \
     grep -qF '[EmptyFunctionBlock]' /tmp/detekt.out
 
 # --- Assembled image ---
-FROM eclipse-temurin:25.0.3_9-jre@sha256:7c1c6297dc3a3ff947922f3ab14ecd326e29083b9edaa8dbff3b94fef1688311
+FROM eclipse-temurin:25.0.5.1_2-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
 
 # Lane 2 downloads, fetched and checked in the -dl stages above (arch-independent jars).
 COPY --from=ktlint-dl /usr/local/bin/ktlint /usr/local/bin/ktlint
