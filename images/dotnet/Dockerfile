@@ -12,7 +12,7 @@
 # portable IL, so install once on $BUILDPLATFORM with the SDK and run the DLL through a `dotnet`
 # wrapper instead of the shim. Integrity is the package signature plus a version assert. See
 # APPENDIX#dotnet-variant.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS csharpier-dl
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS csharpier-dl
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
     DOTNET_NOLOGO=1
 # linter: tool: csharpier | lints: C# | repo: https://github.com/belav/csharpier
@@ -32,7 +32,7 @@ RUN set -eux; \
     if cmp -s /tmp/Probe.cs /tmp/Formatted.cs; then exit 1; fi
 
 # --- Assembled image ---
-FROM mcr.microsoft.com/dotnet/runtime:10.0@sha256:116e9caba2b281671b9157a5ca8d1171ec0868b5cd00272500ab13a6dc384a48
+FROM mcr.microsoft.com/dotnet/runtime:10.0@sha256:521b9fe16b7ddb58d74c6b8c2a9a5cce1c1b75cfa9a76a51086a88362a10f4d8
 
 # The portable-IL payload plus the wrapper that runs it through the dotnet host, both from above.
 COPY --from=csharpier-dl /opt/csharpier             /opt/csharpier
