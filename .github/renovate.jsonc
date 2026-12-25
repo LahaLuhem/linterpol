@@ -7,6 +7,8 @@
 
   // config:best-practices digest-pins Docker images and SHA-pins Actions, with weekly PRs.
   "extends": ["config:best-practices", "schedule:weekly"],
+  // The weekly window fits one run, so the default of 2 PRs an hour would mean 2 a week.
+  "prHourlyLimit": 0,
 
   // Managers in play: dockerfile (the FROM tag@digest pins), github-actions (the workflow
   // action SHAs), custom.regex (the Lane-2 tool versions and biome.json's $schema version, both
